@@ -1,0 +1,57 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Loyiha fayllarini yaratish
+        run: |
+          if [ -f setup.sh ]; then
+            f=setup.sh
+          else
+            f=$(find . -iname 'setup*.sh' -type f -not -path './.git/*' | head -n 1)
+          fi
+
+          if [ -z "$f" ]; then
+            echo "XATO: setup.sh topilmadi"
+            echo "Repositorydagi fayllar:"
+            find . -type f -not -path './.git/*'
+            exit 1
+          fi
+
+          echo "Ishlatilmoqda: $f"
+          sed -i 's/\r$//' "$f"
+          bash "$f"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Gemini kalitini joylash
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "$GEMINI_API_KEY" ]; then
+            sed -i "s|GEMINI_API_KEY|${GEMINI_API_KEY}|" app/src/main/assets/config.js
+          fi
+
+      - name: APK yigish
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentLumen-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
