@@ -63,7 +63,7 @@ def add_if_missing(path, marker, anchor, block, label):
 replace_once(
     "app/build.gradle",
     "connect-client:1.1.0-alpha11",
-    "connect-client:1.0.0-rc01",
+    "connect-client:1.1.0-alpha07",
     "1. Health Connect 1.0.0-rc01 ga tushirildi"
 )
 
