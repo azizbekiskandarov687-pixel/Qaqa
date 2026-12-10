@@ -426,18 +426,3 @@ if fail:
     sys.exit(1)
 
 print("Hammasi qo'llandi. Endi APK yig'ish davom etadi.")
-
-Qanday joylash
-
-1. GitHub’da patch.py faylini oching, qalam belgisini bosing.
-2. Ichidagi hammasini o‘chirib, yuqoridagi kod blokini (`` dan `` gacha, ichidagi matnni) to‘liq joylang.
-3. Commit nomiga Fix Health Connect version to match compileSdk 34 yozing.
-4. Commit changes bosing.
-
-Workflow’ga tegmang, u to‘g‘ri turibdi. Yangi build avtomatik boshlanadi.
-
-Agar yana xato chiqsa
-
-Tuzatishlarni qo‘llash bosqichida 6 ta OK chiqishi kerak. Agar 1. Health Connect 1.0.0-rc01 ga tushirildi -> anchor topilmadi chiqsa, demak setup.sh da kutubxona qatori boshqacha yozilgan — shuni menga ayting, v3ni moslashtiraman.
-
-Agar APK yigish bosqichida yana qizil chiqsa, What went wrong ostidagi 5–10 qatorni yuboring. Endi xato Health Connect’dan bo‘lmasligi kerak, chunki rc01 versiyasi compileSdk 34 bilan rasmiy mos.
