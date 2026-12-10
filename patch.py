@@ -1,13 +1,3 @@
-Nima o'zgardi (v2 dan v3 ga)
-
-O'zgarish	Sabab
-1	connect-client alpha11 → 1.0.0-rc01	alpha11 compileSdk 35 talab qiladi, lekin AGP 8.5.2 maksimal 34 ni qo'llaydi. rc01 compileSdk 34 bilan ishlaydi
-2	compileSdk 35 urinishi olib tashlandi	Kerak emas, chunki kutubxona versiyasi tushirildi
-3	HealthConnectKt.kt da getSdkStatus(ctx, HC_PKG) → getSdkStatus(ctx)	Ikkinchi parametr faqat alpha versiyalarda bor, rc01/1.0.0da yo'q
-
-Qolgan hammasi (StepBridge, Manifest, index.html) o'zgarishsiz qoladi.
-
-patch.py
 
 #!/usr/bin/env python3
 # Agent Lumen safe patch v3
