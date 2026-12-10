@@ -1,32 +1,4 @@
-v5 da nima bor
 
-Bu setup.sh ning to'liq, qisqartirilmagan versiyasi. v4 dagi hamma narsa va ustiga Health Connect ning haqiqiy Kotlin kodi.
-
-Funksiya	v4	v5
-Dori va vazifa eslatmalari (bildirishnoma)	bor	bor
-«Ichdim» / «+10 daq.» tugmalari	bor	bor
-Telefon qayta yonganda eslatmalar tiklanadi	bor	bor
-Bank SMS avtomatik o'qish (Humo, Uzcard va b.)	bor	bor
-Click / Payme bildirishnomalarini o'qish	bor	bor
-7 kunlik sinov, paywall, promo-kod	bor	bor
-Ovoz tuzatish (Samsung Bixby muammosi)	bor	bor
-Health Connect (qadam, puls, uyqu, vazn)	yo'q edi	bor, Kotlin bilan
-Tez yozuv, tejash tahlili, zaxira nusxa	bor	bor
-
-Tuzatilgan jiddiy xato: v4 da ACTIONS_LATE.push(...) degan qator bor edi, u aniqlanmagan o'zgaruvchiga murojaat qilardi va butun JavaScript ishlamay qolardi (ilova oq ekran bo'lardi). v5 da o'chirilgan.
-
-Qanday ishlatish
-
-1. Pastdagi setup.sh ni butunligicha nusxa oling.
-2. Telefoningizda matn faylga saqlang, nomi aniq setup.sh bo'lsin.
-3. GitHub repository bosh sahifasida (papka ichida emas) → + → Upload files → eski setup.sh ustiga yuklang → Commit changes.
-4. Actions'da yig'ish 8–14 daqiqa (Kotlin birinchi marta sekinroq).
-5. Artifacts → AgentLumen-apk → ichidagi app-debug.apk.
-6. Eski ilovani o'chiring, keyin yangisini o'rnating. Profil qayta kiritiladi.
-
-Eski ma'lumotni saqlamoqchi bo'lsangiz, o'chirishdan oldin ⚙ → Nusxa olish ni bosing va matnni biror joyga saqlang.
-
-setup.sh
 
 #!/usr/bin/env bash
 set -e
@@ -4748,7 +4720,6 @@ if (profile) {
 </html>
 LUMEN_HTML_EOF
 
-echo "=== Tayyor: Agent Lumen v5 (eslatmalar, SMS, Click/Payme, Health Connect, obuna) ==="
 
 Workflow (blank.yml)
 
