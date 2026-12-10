@@ -2,7 +2,8 @@ name: Build APK
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 jobs:
@@ -10,19 +11,20 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Repositoryni olish
+        uses: actions/checkout@v4
 
       - name: Loyiha fayllarini yaratish
+        shell: bash
         run: |
-          if [ -f setup.sh ]; then
-            f=setup.sh
+          if [ -f "setup.sh" ]; then
+            f="setup.sh"
           else
-            f=$(find . -iname 'setup*.sh' -type f -not -path './.git/*' | head -n 1)
+            f="$(find . -iname 'setup*.sh' -type f -not -path './.git/*' | head -n 1)"
           fi
 
           if [ -z "$f" ]; then
             echo "XATO: setup.sh topilmadi"
-            echo "Repositorydagi fayllar:"
             find . -type f -not -path './.git/*'
             exit 1
           fi
@@ -31,35 +33,62 @@ jobs:
           sed -i 's/\r$//' "$f"
           bash "$f"
 
-- name: Tuzatishlarni qo'llash
+      - name: Tuzatishlarni qo‘llash
+        shell: bash
         run: |
-          if [ -f patch.py ]; then
+          if [ -f "patch.py" ]; then
             python3 patch.py
           else
-            echo "patch.py yo'q, o'tkazib yuborildi"
+            echo "XATO: patch.py topilmadi"
+            exit 1
           fi
-          
-      - uses: actions/setup-java@v4
+
+      - name: Java 17 ni o‘rnatish
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
-      - uses: gradle/actions/setup-gradle@v4
+      - name: Android SDK ni tayyorlash
+        uses: android-actions/setup-android@v3
+
+      - name: Android 35 platformasini o‘rnatish
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Gradle 8.9 ni tayyorlash
+        uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: "8.9"
 
       - name: Gemini kalitini joylash
+        shell: bash
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           if [ -n "$GEMINI_API_KEY" ]; then
             sed -i "s|GEMINI_API_KEY|${GEMINI_API_KEY}|" app/src/main/assets/config.js
+            echo "Gemini kaliti joylandi"
+          else
+            echo "GEMINI_API_KEY secret yo‘q. Kalitni ilovada kiritish mumkin."
           fi
 
       - name: APK yigish
-        run: gradle assembleDebug --no-daemon --stacktrace
+        shell: bash
+        run: |
+          gradle assembleDebug --no-daemon --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: APK faylini tekshirish
+        shell: bash
+        run: |
+          test -f app/build/outputs/apk/debug/app-debug.apk
+          ls -lh app/build/outputs/apk/debug/app-debug.apk
+
+      - name: APK ni artifact sifatida saqlash
+        uses: actions/upload-artifact@v4
         with:
           name: AgentLumen-apk
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
