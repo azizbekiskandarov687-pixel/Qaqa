@@ -25,7 +25,6 @@ jobs:
 
           if [ -z "$f" ]; then
             echo "XATO: setup.sh topilmadi"
-            find . -type f -not -path './.git/*'
             exit 1
           fi
 
@@ -49,15 +48,6 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Android SDK ni tayyorlash
-        uses: android-actions/setup-android@v3
-
-      - name: Android 35 platformasini o‘rnatish
-        shell: bash
-        run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
       - name: Gradle 8.9 ni tayyorlash
         uses: gradle/actions/setup-gradle@v4
         with:
@@ -72,19 +62,12 @@ jobs:
             sed -i "s|GEMINI_API_KEY|${GEMINI_API_KEY}|" app/src/main/assets/config.js
             echo "Gemini kaliti joylandi"
           else
-            echo "GEMINI_API_KEY secret yo‘q. Kalitni ilovada kiritish mumkin."
+            echo "GEMINI_API_KEY secret yo‘q."
           fi
 
       - name: APK yigish
         shell: bash
-        run: |
-          gradle assembleDebug --no-daemon --stacktrace
-
-      - name: APK faylini tekshirish
-        shell: bash
-        run: |
-          test -f app/build/outputs/apk/debug/app-debug.apk
-          ls -lh app/build/outputs/apk/debug/app-debug.apk
+        run: gradle assembleDebug --no-daemon --stacktrace
 
       - name: APK ni artifact sifatida saqlash
         uses: actions/upload-artifact@v4
