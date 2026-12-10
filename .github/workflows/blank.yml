@@ -31,6 +31,14 @@ jobs:
           sed -i 's/\r$//' "$f"
           bash "$f"
 
+- name: Tuzatishlarni qo'llash
+        run: |
+          if [ -f patch.py ]; then
+            python3 patch.py
+          else
+            echo "patch.py yo'q, o'tkazib yuborildi"
+          fi
+          
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
